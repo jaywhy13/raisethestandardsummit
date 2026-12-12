@@ -116,6 +116,26 @@
             padding: 6px 0;
         }
 
+        .room-label {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-floor {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .elevator-note {
+            margin-top: 24px;
+            font-size: 1.15rem;
+            color: var(--text-gold-bright);
+        }
+
+        .elevator-note strong {
+            font-weight: 800;
+        }
+
         .room-number {
             font-family: var(--font-heading);
             font-size: 1.8rem;
@@ -162,6 +182,7 @@
             <div class="section-header">
                 <p class="section-tag">Men's Summit 2026</p>
                 <h1 class="section-title">Room Assignments</h1>
+                <p class="elevator-note"><strong>Elevators are down the hall to the right.</strong></p>
                 <p class="section-intro">Find the room for your age group. Rooms with an "extra" label are additional rooms for the same group.</p>
             </div>
 
@@ -170,7 +191,7 @@
                     <h2 class="room-group">Young Men</h2>
                     <p class="room-ages">Ages 13–17</p>
                     <ul class="room-list">
-                        <li><span class="room-note">Room</span><span class="room-number">210</span></li>
+                        <li><span class="room-label"><span class="room-note">Room</span><span class="room-floor">2nd floor</span></span><span class="room-number">210</span></li>
                     </ul>
                 </div>
 
@@ -178,8 +199,8 @@
                     <h2 class="room-group">Rising Men</h2>
                     <p class="room-ages">Ages 18–29</p>
                     <ul class="room-list">
-                        <li><span class="room-note">Room</span><span class="room-number">205</span></li>
-                        <li><span class="room-note">Room (extra)</span><span class="room-number">607</span></li>
+                        <li><span class="room-label"><span class="room-note">Room</span><span class="room-floor">2nd floor</span></span><span class="room-number">205</span></li>
+                        <li><span class="room-label"><span class="room-note">Room (extra)</span><span class="room-floor">6th floor</span></span><span class="room-number">607</span></li>
                     </ul>
                 </div>
 
@@ -187,7 +208,7 @@
                     <h2 class="room-group">Millennial Men</h2>
                     <p class="room-ages">Ages 30–44</p>
                     <ul class="room-list">
-                        <li><span class="room-note">Room</span><span class="room-number">711</span></li>
+                        <li><span class="room-label"><span class="room-note">Room</span><span class="room-floor">7th floor</span></span><span class="room-number">711</span></li>
                     </ul>
                 </div>
 
@@ -195,8 +216,8 @@
                     <h2 class="room-group">Cornerstone</h2>
                     <p class="room-ages">Ages 45–59</p>
                     <ul class="room-list">
-                        <li><span class="room-note">Room</span><span class="room-number">237</span></li>
-                        <li><span class="room-note">Room (extra)</span><span class="room-number">518</span></li>
+                        <li><span class="room-label"><span class="room-note">Room</span><span class="room-floor">2nd floor</span></span><span class="room-number">237</span></li>
+                        <li><span class="room-label"><span class="room-note">Room (extra)</span><span class="room-floor">5th floor</span></span><span class="room-number">518</span></li>
                     </ul>
                 </div>
 
@@ -204,7 +225,7 @@
                     <h2 class="room-group">Legacy Men</h2>
                     <p class="room-ages">Ages 60+</p>
                     <ul class="room-list">
-                        <li><span class="room-note">Room</span><span class="room-number">237</span></li>
+                        <li><span class="room-label"><span class="room-note">Room</span><span class="room-floor">2nd floor</span></span><span class="room-number">237</span></li>
                     </ul>
                 </div>
 
@@ -212,7 +233,7 @@
                     <h2 class="room-group">Mothers</h2>
                     <p class="room-ages">&nbsp;</p>
                     <ul class="room-list">
-                        <li><span class="room-note">Room</span><span class="room-number">203</span></li>
+                        <li><span class="room-label"><span class="room-note">Room</span><span class="room-floor">2nd floor</span></span><span class="room-number">203</span></li>
                     </ul>
                 </div>
             </div>
