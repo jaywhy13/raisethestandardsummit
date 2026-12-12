@@ -35,6 +35,27 @@
             line-height: 1.6;
         }
 
+        /* --- Room Assignments Banner --- */
+        .rooms-banner {
+            display: block;
+            position: relative;
+            z-index: 5;
+            background: #ffd23f;
+            color: #000000;
+            text-align: center;
+            padding: 14px 20px;
+            font-family: var(--font-heading);
+            font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .rooms-banner:hover {
+            background: #ffe066;
+        }
+
         /* --- Hero Section --- */
         .hero {
             position: relative;
@@ -745,6 +766,8 @@
     </style>
 </head>
 <body>
+
+    <a href="rooms/" class="rooms-banner">Room assignments &rarr;</a>
 
     <section class="hero">
         <img class="hero-video" src="hero-photo.jpg" alt="Five generations of men standing side by side, from boys to elders">
