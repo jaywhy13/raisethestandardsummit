@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Assignments | Raise the Standard | GTA Men's Summit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: rgba(20, 20, 22, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-gold: #c5a059;
+            --text-gold-bright: #e5be75;
+            --text-light: #f5f5f7;
+            --text-muted: #a1a1a6;
+            --font-heading: 'Google Sans Flex', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        .page-section {
+            padding: 100px 24px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            font-size: 0.9rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-gold);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .section-intro {
+            max-width: 640px;
+            margin: 20px auto 0;
+            color: var(--text-muted);
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .room-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 32px 28px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--text-gold);
+        }
+
+        .room-group {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .room-ages {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .room-list {
+            list-style: none;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+        }
+
+        .room-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 6px 0;
+        }
+
+        .room-number {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-gold);
+        }
+
+        .room-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            color: var(--text-gold);
+            text-decoration: none;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: var(--text-gold-bright);
+        }
+
+        footer {
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background-color: var(--bg-color);
+        }
+    </style>
+</head>
+<body>
+
+    <section class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">Men's Summit 2026</p>
+                <h1 class="section-title">Room Assignments</h1>
+                <p class="section-intro">Find the room for your age group. Rooms with an "extra" label are additional rooms for the same group.</p>
+            </div>
+
+            <div class="rooms-grid">
+                <div class="room-card">
+                    <h2 class="room-group">Young Men</h2>
+                    <p class="room-ages">Ages 13–17</p>
+                    <ul class="room-list">
+                        <li><span class="room-note">Room</span><span class="room-number">210</span></li>
+                    </ul>
+                </div>
+
+                <div class="room-card">
+                    <h2 class="room-group">Rising Men</h2>
+                    <p class="room-ages">Ages 18–29</p>
+                    <ul class="room-list">
+                        <li><span class="room-note">Room</span><span class="room-number">205</span></li>
+                        <li><span class="room-note">Room (extra)</span><span class="room-number">607</span></li>
+                    </ul>
+                </div>
+
+                <div class="room-card">
+                    <h2 class="room-group">Millennial Men</h2>
+                    <p class="room-ages">Ages 30–44</p>
+                    <ul class="room-list">
+                        <li><span class="room-note">Room</span><span class="room-number">711</span></li>
+                    </ul>
+                </div>
+
+                <div class="room-card">
+                    <h2 class="room-group">Cornerstone</h2>
+                    <p class="room-ages">Ages 45–59</p>
+                    <ul class="room-list">
+                        <li><span class="room-note">Room</span><span class="room-number">237</span></li>
+                        <li><span class="room-note">Room (extra)</span><span class="room-number">518</span></li>
+                    </ul>
+                </div>
+
+                <div class="room-card">
+                    <h2 class="room-group">Legacy Men</h2>
+                    <p class="room-ages">Ages 60+</p>
+                    <ul class="room-list">
+                        <li><span class="room-note">Room</span><span class="room-number">237</span></li>
+                    </ul>
+                </div>
+
+                <div class="room-card">
+                    <h2 class="room-group">Mothers</h2>
+                    <p class="room-ages">&nbsp;</p>
+                    <ul class="room-list">
+                        <li><span class="room-note">Room</span><span class="room-number">203</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 60px; margin-bottom: 0;">
+                <a href="../" class="back-link">&larr; Back to Raise the Standard</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Raise The Standard. All rights reserved. • Greater Toronto Area
+    </footer>
+
+</body>
+</html>
