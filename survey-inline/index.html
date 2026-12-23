@@ -255,6 +255,8 @@
                 gap: 32px;
                 padding-top: 28px;
             }
+            .story { display: contents; }
+            .story .intro { order: -2; }
             .start-panel { position: static; order: -1; }
             .btn-start { font-size: 1.3rem; padding: 22px 16px; }
         }
@@ -274,9 +276,9 @@
     <main class="layout">
 
         <article class="story">
-            <h2>We made history together. Now let us build a movement.</h2>
+            <h2 class="intro">We made history together. Now let us build a movement.</h2>
 
-            <p>To everyone who joined us for Raising the Standard, we begin with two simple but deeply meaningful words: <strong>Thank you.</strong></p>
+            <p class="intro">To everyone who joined us for Raising the Standard, we begin with two simple but deeply meaningful words: <strong>Thank you.</strong></p>
 
             <p>On December 12 and 13, 2026, approximately 1,200 individuals came together for what we believe was a <strong>landmark gathering of Black men and boys in Canada.</strong> To the best of our knowledge, nothing of this nature and scale had taken place before.</p>
 
@@ -312,7 +314,6 @@
 
             <p>Survey findings will be reported collectively rather than identifying individual respondents. <strong>Please do not include your name or information that could identify you or another person in your written responses.</strong></p>
 
-            <p class="muted">If you wish to remain connected with Raising the Standard, you will have a separate opportunity to provide your contact information. Your contact information will be collected separately from your survey responses.</p>
 
             <h3>Now let us continue</h3>
 
@@ -334,7 +335,7 @@
             <button class="btn-start" id="start-btn" type="button" aria-controls="survey-embed" aria-expanded="false">Start survey</button>
             <div class="meta">&#9719; Takes about 5 minutes</div>
             <div class="fine">
-                Participation is voluntary. Your responses are reported collectively, not by individual.
+                This survey is anonymous. Participation is voluntary. Your responses are reported collectively, not individually.
             </div>
         </aside>
 
