@@ -257,8 +257,57 @@
             margin: 0 auto;
         }
 
-        .recap-body .manifesto-body + .manifesto-body {
-            margin-top: 20px;
+        .recap-body {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .recap-lead {
+            font-family: var(--font-heading);
+            font-size: clamp(1.4rem, 3vw, 2.1rem);
+            font-weight: 700;
+            line-height: 1.35;
+            color: #ffffff;
+        }
+
+        .recap-lead strong {
+            color: var(--text-gold-bright);
+            font-weight: 800;
+        }
+
+        .recap-pull {
+            font-family: var(--font-heading);
+            font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--text-gold-bright);
+            border-left: 3px solid var(--text-gold);
+            padding: 6px 0 6px 20px;
+            margin: 36px 0;
+        }
+
+        .recap-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .recap-text strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .recap-contact {
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .recap-contact a {
+            color: var(--text-gold-bright);
         }
 
         .gallery-grid {
@@ -661,9 +710,31 @@
             border-radius: 10px;
         }
 
-        .media-grid {
-            max-width: 360px;
-            margin: 0 auto;
+        .tier + .tier {
+            margin-top: 70px;
+        }
+
+        .tier-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-gold-bright);
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .tier-gold {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .tier-silver {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .tier-bronze {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
         }
 
         .faq-list {
@@ -811,11 +882,11 @@
 
     <section class="content-section recap-section">
         <div class="container">
-            <div class="manifesto-box recap-body">
-                <p class="manifesto-body">Over two extraordinary days, 1,200 members of our community, representing five generations, came together for the 100 Strong Men's Summit, Raising the Standard.</p>
-                <p class="manifesto-body">It was inspiring, powerful and, at times, deeply moving.</p>
-                <p class="manifesto-body">The conversations, the connections made across generations and the genuine sense of brotherhood were a reminder of just how much we can accomplish when we come together with purpose.</p>
-                <p class="manifesto-body">For more information, please contact the 100 Strong Foundation via e-mail: <a href="mailto:info@100strong.ca">info@100strong.ca</a> or visit us online at: <a href="https://100strongfoundation.ca/" target="_blank" rel="noopener">https://100strongfoundation.ca/</a></p>
+            <div class="recap-body">
+                <p class="recap-lead">Over two extraordinary days, <strong>1,200 members of our community</strong>, representing five generations, came together for the 100 Strong Men's Summit, <strong>Raising the Standard.</strong></p>
+                <p class="recap-pull">It was inspiring, powerful and, at times, deeply moving.</p>
+                <p class="recap-text">The conversations, the connections made across generations and the genuine sense of <strong>brotherhood</strong> were a reminder of just how much we can accomplish when we come together with purpose.</p>
+                <p class="recap-contact">For more information, please contact the 100 Strong Foundation via e-mail: <a href="mailto:info@100strong.ca">info@100strong.ca</a> or visit us online at: <a href="https://100strongfoundation.ca/" target="_blank" rel="noopener">https://100strongfoundation.ca/</a></p>
             </div>
         </div>
     </section>
@@ -872,67 +943,73 @@
                 <h2 class="section-title">Sponsors &amp; Partners</h2>
             </div>
 
-            <div class="sponsor-grid">
-                <a class="sponsor-tile" href="https://100strongfoundation.ca/" target="_blank" rel="noopener">
-                    <img src="logos/100-strong.png" alt="100 Strong Foundation">
-                </a>
-                <a class="sponsor-tile" href="https://www.georgebrown.ca/" target="_blank" rel="noopener">
-                    <img src="logos/george-brown.png" alt="George Brown Polytechnic">
-                </a>
-                <div class="sponsor-tile">
-                    <img src="logos/stand-united.png" alt="Stand United">
+            <div class="tier">
+                <h3 class="tier-title">Gold Sponsors</h3>
+                <div class="sponsor-grid tier-gold">
+                    <a class="sponsor-tile" href="https://www.georgebrown.ca/" target="_blank" rel="noopener">
+                        <img src="logos/george-brown.png" alt="George Brown Polytechnic">
+                    </a>
+                    <a class="sponsor-tile" href="https://blacknorth.ca/" target="_blank" rel="noopener">
+                        <img src="logos/black-north-initiative.png" alt="BlackNorth Initiative">
+                    </a>
+                    <div class="sponsor-tile">
+                        <img src="logos/gonez-media.png" alt="Gonez Media">
+                    </div>
                 </div>
-                <div class="sponsor-tile">
-                    <img src="logos/culturetix.png" alt="CultureTix">
+            </div>
+
+            <div class="tier">
+                <h3 class="tier-title">Silver Sponsors</h3>
+                <div class="sponsor-grid tier-silver">
+                    <div class="sponsor-tile">
+                        <img src="logos/sda-ontario.png" alt="Seventh-day Adventist Church Ontario Conference">
+                    </div>
+                    <a class="sponsor-tile" href="https://mytropicana.ca/" target="_blank" rel="noopener">
+                        <img src="logos/tropicana.png" alt="Tropicana Community Services">
+                    </a>
+                    <a class="sponsor-tile" href="https://byblacks.com/" target="_blank" rel="noopener">
+                        <img src="logos/byblacks.png" alt="BuyBlacks.ca">
+                    </a>
+                    <a class="sponsor-tile" href="https://FKBMedia.com" target="_blank" rel="noopener">
+                        <img src="logos/fkb-media.png" alt="FKB Media Solutions">
+                    </a>
                 </div>
-                <a class="sponsor-tile" href="https://blacknorth.ca/" target="_blank" rel="noopener">
-                    <img src="logos/black-north-initiative.png" alt="Black North Initiative">
-                </a>
-                <a class="sponsor-tile" href="https://FKBMedia.com" target="_blank" rel="noopener">
-                    <img src="logos/fkb-media.png" alt="FKB Media Solutions">
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="content-section media-section">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-tag">Our Media</p>
-                <h2 class="section-title">Media Partners</h2>
             </div>
 
-            <div class="sponsor-grid media-grid">
-                <a class="sponsor-tile" href="https://byblacks.com/" target="_blank" rel="noopener">
-                    <img src="logos/byblacks.png" alt="BuyBlacks.ca">
-                </a>
-                <a class="sponsor-tile" href="https://www.thedrvibeshow.com/" target="_blank" rel="noopener">
-                    <img src="logos/dr-vibe-show.png" alt="The Dr. Vibe Show">
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="content-section community-section">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-tag">Our Community</p>
-                <h2 class="section-title">Community Partners</h2>
-            </div>
-
-            <div class="sponsor-grid community-grid">
-                <a class="sponsor-tile" href="https://nsaacommunity.com/" target="_blank" rel="noopener">
-                    <img src="logos/nsaa-community.png" alt="Nsaa Community">
-                </a>
-                <a class="sponsor-tile" href="https://duakro.org/" target="_blank" rel="noopener">
-                    <img src="logos/dua-kro-family-services.png" alt="Dua Kro Family Services">
-                </a>
-                <a class="sponsor-tile" href="https://mytropicana.ca/" target="_blank" rel="noopener">
-                    <img src="logos/tropicana.png" alt="Tropicana Community Services">
-                </a>
-                <a class="sponsor-tile" href="https://ironsharpens.ca/" target="_blank" rel="noopener">
-                    <img src="logos/iron-sharpens-iron.png" alt="Iron Sharpens Iron">
-                </a>
+            <div class="tier">
+                <h3 class="tier-title">Bronze Sponsors and Community Partners</h3>
+                <div class="sponsor-grid tier-bronze">
+                    <a class="sponsor-tile" href="https://www.thedrvibeshow.com/" target="_blank" rel="noopener">
+                        <img src="logos/dr-vibe-show.png" alt="The Dr. Vibe Show">
+                    </a>
+                    <a class="sponsor-tile" href="https://nsaacommunity.com/" target="_blank" rel="noopener">
+                        <img src="logos/nsaa-community.png" alt="NSAA Community">
+                    </a>
+                    <a class="sponsor-tile" href="https://ironsharpens.ca/" target="_blank" rel="noopener">
+                        <img src="logos/iron-sharpens-iron.png" alt="Iron Sharpens Iron">
+                    </a>
+                    <div class="sponsor-tile">
+                        <img src="logos/glorious-churches.png" alt="Glorious Churches of the World">
+                    </div>
+                    <div class="sponsor-tile">
+                        <img src="logos/edge.png" alt="EDGE">
+                    </div>
+                    <div class="sponsor-tile">
+                        <img src="logos/stand-united.png" alt="Stand United">
+                    </div>
+                    <div class="sponsor-tile">
+                        <img src="logos/black-daddies-club.jpg" alt="Black Daddies Club">
+                    </div>
+                    <a class="sponsor-tile" href="https://duakro.org/" target="_blank" rel="noopener">
+                        <img src="logos/dua-kro-family-services.png" alt="Dua Kro Family Services">
+                    </a>
+                    <div class="sponsor-tile">
+                        <img src="logos/culturetix.png" alt="CultureTix">
+                    </div>
+                    <div class="sponsor-tile">
+                        <img src="logos/211-ontario.png" alt="211 Ontario">
+                    </div>
+                </div>
             </div>
         </div>
     </section>
