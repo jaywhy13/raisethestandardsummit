@@ -310,6 +310,51 @@
             color: var(--text-gold-bright);
         }
 
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 56px 24px 24px;
+            background: rgba(0, 0, 0, 0.92);
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--text-gold);
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-close:focus-visible {
+            background: var(--text-gold);
+            color: #000000;
+        }
+
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -902,34 +947,34 @@
             </div>
 
             <div class="gallery-grid">
-                <a class="gallery-item" href="gallery/gallery-01.jpg" target="_blank" rel="noopener">
+                <a class="gallery-item" href="gallery/gallery-01.jpg">
                     <img src="gallery/gallery-01.jpg" alt="Summit photo 1" loading="lazy">
                 </a>
-                <a class="gallery-item" href="gallery/gallery-02.jpg" target="_blank" rel="noopener">
+                <a class="gallery-item" href="gallery/gallery-02.jpg">
                     <img src="gallery/gallery-02.jpg" alt="Summit photo 2" loading="lazy">
                 </a>
-                <a class="gallery-item" href="gallery/gallery-03.jpg" target="_blank" rel="noopener">
+                <a class="gallery-item" href="gallery/gallery-03.jpg">
                     <img src="gallery/gallery-03.jpg" alt="Summit photo 3" loading="lazy">
                 </a>
-                <a class="gallery-item" href="gallery/gallery-04.jpg" target="_blank" rel="noopener">
+                <a class="gallery-item" href="gallery/gallery-04.jpg">
                     <img src="gallery/gallery-04.jpg" alt="Summit photo 4" loading="lazy">
                 </a>
-                <a class="gallery-item" href="gallery/gallery-05.jpg" target="_blank" rel="noopener">
+                <a class="gallery-item" href="gallery/gallery-05.jpg">
                     <img src="gallery/gallery-05.jpg" alt="Summit photo 5" loading="lazy">
                 </a>
-                <a class="gallery-item" href="gallery/gallery-06.jpg" target="_blank" rel="noopener">
+                <a class="gallery-item" href="gallery/gallery-06.jpg">
                     <img src="gallery/gallery-06.jpg" alt="Summit photo 6" loading="lazy">
                 </a>
-                <a class="gallery-item" href="gallery/gallery-07.jpg" target="_blank" rel="noopener">
+                <a class="gallery-item" href="gallery/gallery-07.jpg">
                     <img src="gallery/gallery-07.jpg" alt="Summit photo 7" loading="lazy">
                 </a>
-                <a class="gallery-item" href="gallery/gallery-08.jpg" target="_blank" rel="noopener">
+                <a class="gallery-item" href="gallery/gallery-08.jpg">
                     <img src="gallery/gallery-08.jpg" alt="Summit photo 8" loading="lazy">
                 </a>
-                <a class="gallery-item" href="gallery/gallery-09.jpg" target="_blank" rel="noopener">
+                <a class="gallery-item" href="gallery/gallery-09.jpg">
                     <img src="gallery/gallery-09.jpg" alt="Summit photo 9" loading="lazy">
                 </a>
-                <a class="gallery-item" href="gallery/gallery-10.jpg" target="_blank" rel="noopener">
+                <a class="gallery-item" href="gallery/gallery-10.jpg">
                     <img src="gallery/gallery-10.jpg" alt="Summit photo 10" loading="lazy">
                 </a>
             </div>
@@ -1017,6 +1062,11 @@
         </div>
     </section>
 
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo">&times;</button>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    </div>
+
     <footer>
         &copy; 2026 Raise The Standard. All rights reserved. • Greater Toronto Area
     </footer>
@@ -1039,6 +1089,49 @@
         window.addEventListener('scroll', updateHero, { passive: true });
         updateHero();
 
+
+        /* -------------------------------------------------------------
+           3. PHOTO GALLERY VIEWER (opens on the page; Escape or X closes)
+        ------------------------------------------------------------- */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+        let lastFocused = null;
+
+        function openLightbox(src, alt) {
+            lastFocused = document.activeElement;
+            lightboxImg.src = src;
+            lightboxImg.alt = alt || '';
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            lightboxClose.focus();
+        }
+
+        function closeLightbox() {
+            if (!lightbox.classList.contains('open')) return;
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            lightboxImg.src = '';
+            if (lastFocused) lastFocused.focus();
+        }
+
+        document.querySelectorAll('.gallery-item').forEach(link => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                const img = link.querySelector('img');
+                openLightbox(link.getAttribute('href'), img ? img.alt : '');
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeLightbox();
+        });
     </script>
 </body>
 </html>
