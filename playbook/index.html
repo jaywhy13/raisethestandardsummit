@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playbooks | Raise the Standard | GTA Men's Summit</title>
+    <meta name="description" content="Choose a generation and read its Raise the Standard playbook.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --panel: #0d0c0a;
+            --gold: #c5a059;
+            --gold-bright: #e5be75;
+            --gold-deep: #7a5f2c;
+            --ivory: #f5f1e6;
+            --muted: #a1a1a6;
+            --font-heading: 'Google Sans Flex', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-deck: 'Montserrat', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body {
+            background: radial-gradient(ellipse at top, #15120c 0%, var(--bg) 60%);
+            color: var(--ivory);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        a { color: var(--gold); }
+
+        /* ---------- Header ---------- */
+        .site-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 18px clamp(16px, 4vw, 48px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(5, 5, 5, 0.92); backdrop-filter: blur(8px);
+        }
+        .brand { font-family: var(--font-heading); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-decoration: none; font-size: 0.95rem; }
+        .back-link {
+            font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--ivory); text-decoration: none; border: 1px solid rgba(197, 160, 89, 0.6); padding: 8px 14px; border-radius: 999px;
+        }
+        .back-link:hover { background: var(--gold); color: #000; }
+        .back-link[hidden] { display: none; }
+
+        /* ---------- Picker ---------- */
+        .picker { padding: clamp(40px, 7vw, 90px) clamp(18px, 5vw, 64px) 80px; max-width: 1200px; margin: 0 auto; }
+        .picker[hidden] { display: none; }
+        .eyebrow { font-family: var(--font-heading); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); font-size: 0.8rem; }
+        .picker h1 {
+            font-family: var(--font-heading); font-weight: 900; text-transform: uppercase;
+            font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.02; margin: 14px 0 16px;
+        }
+        .picker h1 span { color: var(--gold); }
+        .lede { color: var(--muted); max-width: 640px; font-size: 1.05rem; }
+        .rule { width: 90px; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); margin: 28px 0 40px; }
+        .deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+        .deck-card {
+            position: relative; display: flex; flex-direction: column; justify-content: space-between;
+            min-height: 240px; padding: 26px; border-radius: 16px; text-align: left; color: var(--ivory);
+            background: linear-gradient(160deg, #1a170f 0%, #0a0907 70%);
+            border: 1px solid rgba(197, 160, 89, 0.35); cursor: pointer; font: inherit;
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+        .deck-card:hover, .deck-card:focus-visible { transform: translateY(-4px); border-color: var(--gold-bright); box-shadow: 0 18px 40px rgba(197, 160, 89, 0.18); outline: none; }
+        .deck-card .num { font-family: var(--font-heading); font-weight: 900; font-size: 3.2rem; color: var(--gold); line-height: 1; }
+        .deck-card h2 { font-family: var(--font-heading); font-weight: 800; text-transform: uppercase; font-size: 1.4rem; margin-top: 14px; }
+        .deck-card .ages { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+        .deck-card .open { margin-top: 26px; font-family: var(--font-heading); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; color: var(--gold-bright); }
+        .deck-card.companion { border-style: dashed; }
+        .picker-note { margin-top: 40px; color: var(--muted); font-size: 0.9rem; }
+
+        /* ---------- Flipbook ---------- */
+        .reader { display: none; padding: 22px clamp(10px, 3vw, 40px) 30px; min-height: calc(100vh - 62px); flex-direction: column; align-items: center; }
+        .reader.active { display: flex; }
+        .reader-head { width: min(1180px, 100%); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+        .reader-title { font-family: var(--font-heading); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-bright); font-size: clamp(1rem, 2.4vw, 1.3rem); }
+        .reader-count { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+        .scene { width: 100%; display: flex; justify-content: center; perspective: 2600px; position: relative; overflow: hidden; padding: 6px 0 14px; }
+        .book {
+            position: relative; width: min(1180px, 100%); aspect-ratio: 32 / 9;
+            transform-style: preserve-3d; user-select: none; -webkit-user-select: none; touch-action: pan-y;
+        }
+        .book::before { /* spine */
+            content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; transform: translateX(-0.5px);
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,.9) 8%, rgba(0,0,0,.9) 92%, transparent); z-index: 2000; pointer-events: none;
+        }
+        .book-shadow {
+            position: absolute; left: 4%; right: 4%; bottom: -18px; height: 26px; border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(197,160,89,.22), transparent 70%); filter: blur(6px); pointer-events: none;
+        }
+        .leaf {
+            position: absolute; top: 0; bottom: 0; left: 50%; width: 50%;
+            transform-origin: left center; transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(.35,.05,.2,1);
+            cursor: pointer;
+        }
+        .leaf.turned { transform: rotateY(-180deg); }
+        .leaf.hold { z-index: 1500 !important; }
+        .face {
+            position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            background: #070604; border: 1px solid rgba(197, 160, 89, 0.28);
+            box-shadow: inset 0 0 40px rgba(0,0,0,.6);
+        }
+        .face.back { transform: rotateY(180deg); }
+        .face.blank { background: #070604; }
+        .face.blank::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(197,160,89,.06), transparent 70%); }
+        .face .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.45), transparent 22%, transparent 78%, rgba(0,0,0,.35)); opacity: .9; }
+        .face.back .shade { background: linear-gradient(270deg, rgba(0,0,0,.45), transparent 22%, transparent 78%, rgba(0,0,0,.35)); }
+        .leaf:not(.turned):hover .face.front::before {
+            content: ""; position: absolute; right: 0; bottom: 0; width: 38px; height: 38px; z-index: 5;
+            background: linear-gradient(135deg, transparent 50%, rgba(229,190,117,.55) 50%); pointer-events: none;
+        }
+
+        /* Page art (scaled from the 1440 x 810 playbook artboard) */
+        .art { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; }
+        .art .t {
+            position: absolute; white-space: pre; line-height: 1; letter-spacing: 0; font-kerning: normal;
+            text-rendering: geometricPrecision; pointer-events: none;
+        }
+        .art .b { position: absolute; }
+        .art .i { position: absolute; object-fit: fill; pointer-events: none; }
+        .art .b.round { border-radius: 50%; }
+
+        /* Controls */
+        .controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+        .ctl {
+            font-family: var(--font-heading); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem;
+            color: var(--ivory); background: transparent; border: 1px solid rgba(197,160,89,.6); border-radius: 999px;
+            padding: 11px 20px; cursor: pointer; min-width: 110px;
+        }
+        .ctl:hover:not(:disabled) { background: var(--gold); color: #000; border-color: var(--gold); }
+        .ctl:disabled { opacity: .35; cursor: default; }
+        .progress { width: min(560px, 80vw); height: 3px; background: rgba(197,160,89,.2); border-radius: 3px; margin-top: 18px; overflow: hidden; }
+        .progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright)); transition: width .6s ease; }
+        .hint { color: var(--muted); font-size: .82rem; margin-top: 14px; text-align: center; }
+        .loading { color: var(--muted); padding: 60px 0; }
+        .error { color: #f0b4a0; padding: 40px 0; text-align: center; }
+
+        /* Phones: one page at a time, 16:9 */
+        @media (max-width: 899px) {
+            .book { aspect-ratio: 16 / 9; width: 100%; }
+            .book::before, .book-shadow { display: none; }
+            .leaf { left: 0; width: 100%; }
+            .face { border-width: 1px; }
+            .deck-card { min-height: 200px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .leaf { transition-duration: .01s; }
+        }
+        .reader.is-hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <header class="site-bar">
+        <a class="brand" href="../">Raise the Standard</a>
+        <a class="back-link" id="back-link" href="#" hidden>All playbooks</a>
+    </header>
+
+    <!-- Generation picker -->
+    <main class="picker" id="picker">
+        <div class="eyebrow">Summit playbooks</div>
+        <h1>Choose a <span>generation</span></h1>
+        <p class="lede">Each playbook follows the summit conversation for one group, from what we heard to the recommendations and where we go from here. Pick a generation to open its playbook.</p>
+        <div class="rule"></div>
+        <div class="deck-grid" id="deck-grid">
+            <button type="button" class="deck-card" data-deck="young"><div><div class="num">01</div><h2>Young Men</h2><div class="ages">Ages 13–17</div></div><div class="open">Open playbook →</div></button>
+            <button type="button" class="deck-card" data-deck="rising"><div><div class="num">02</div><h2>Rising Men</h2><div class="ages">Ages 18–29</div></div><div class="open">Open playbook →</div></button>
+            <button type="button" class="deck-card" data-deck="millennial"><div><div class="num">03</div><h2>Millennial Men</h2><div class="ages">Ages 30–44</div></div><div class="open">Open playbook →</div></button>
+            <button type="button" class="deck-card" data-deck="cornerstone"><div><div class="num">04</div><h2>Cornerstone Men</h2><div class="ages">Ages 45–59</div></div><div class="open">Open playbook →</div></button>
+            <button type="button" class="deck-card" data-deck="legacy"><div><div class="num">05</div><h2>Legacy Men</h2><div class="ages">Ages 60 and over</div></div><div class="open">Open playbook →</div></button>
+            <button type="button" class="deck-card companion" data-deck="mothers"><div><div class="num">+</div><h2>The Mothers Room</h2><div class="ages">Companion playbook</div></div><div class="open">Open playbook →</div></button>
+        </div>
+        <p class="picker-note">Use the arrow keys, swipe, or the buttons to turn pages.</p>
+    </main>
+
+    <!-- Flipbook reader -->
+    <section class="reader" id="reader" aria-live="polite">
+        <div class="reader-head">
+            <div class="reader-title" id="reader-title">Playbook</div>
+            <div class="reader-count" id="reader-count"></div>
+        </div>
+        <div class="scene" id="scene">
+            <div class="book" id="book" role="region" aria-label="Playbook pages">
+                <div class="book-shadow"></div>
+            </div>
+        </div>
+        <div class="controls">
+            <button type="button" class="ctl" id="prev">← Previous</button>
+            <button type="button" class="ctl" id="next">Next →</button>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+        <div class="hint">Click the right or left page, use the arrow keys, or swipe to turn pages.</div>
+    </section>
+
+    <script>
+    (function () {
+        const DECKS = {
+            young:      { title: 'Young Men · Ages 13–17',      pages: 17 },
+            rising:     { title: 'Rising Men · Ages 18–29',      pages: 20 },
+            millennial: { title: 'Millennial Men · Ages 30–44',  pages: 20 },
+            cornerstone:{ title: 'Cornerstone Men · Ages 45–59', pages: 21 },
+            legacy:     { title: 'Legacy Men · Ages 60 and over',pages: 21 },
+            mothers:    { title: 'The Mothers Room',             pages: 16 }
+        };
+        const W = 1440, H = 810;
+        const picker = document.getElementById('picker');
+        const reader = document.getElementById('reader');
+        const book = document.getElementById('book');
+        const backLink = document.getElementById('back-link');
+        const titleEl = document.getElementById('reader-title');
+        const countEl = document.getElementById('reader-count');
+        const bar = document.getElementById('bar');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+
+        const cache = {};
+        let deck = null;      // slug currently open
+        let pages = [];       // [{n, els}]
+        let turned = 0;       // how many leaves are turned over
+        let leaves = [];      // DOM leaves
+        let desktop = false;
+
+        const isDesktop = () => window.matchMedia('(min-width: 900px)').matches;
+
+        function pct(v, total) { return (v / total * 100).toFixed(4) + '%'; }
+        function cq(v) { return (v / W * 100).toFixed(4) + 'cqw'; }
+
+        function renderArt(pg) {
+            const art = document.createElement('div');
+            art.className = 'art';
+            const frag = document.createDocumentFragment();
+            for (const e of pg.els) {
+                if (e.k === 'box') {
+                    const d = document.createElement('div');
+                    d.className = 'b' + (e.round ? ' round' : '');
+                    d.style.left = pct(e.x, W); d.style.top = pct(e.y, H);
+                    d.style.width = pct(e.w, W); d.style.height = pct(e.h, H);
+                    d.style.background = e.c;
+                    frag.appendChild(d);
+                } else if (e.k === 'img') {
+                    const im = document.createElement('img');
+                    im.className = 'i';
+                    im.src = e.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+                    im.style.left = pct(e.x, W); im.style.top = pct(e.y, H);
+                    im.style.width = pct(e.w, W); im.style.height = pct(e.h, H);
+                    frag.appendChild(im);
+                } else if (e.k === 'text') {
+                    const t = document.createElement('div');
+                    t.className = 't';
+                    t.textContent = e.text;
+                    t.style.left = pct(e.x, W); t.style.top = pct(e.y, H);
+                    t.style.fontSize = cq(e.size);
+                    t.style.fontFamily = e.family === 'Montserrat' ? "var(--font-deck)" : (e.family === 'Inter' ? "var(--font-body)" : "Georgia, 'Times New Roman', serif");
+                    t.style.fontWeight = e.weight;
+                    if (e.italic) t.style.fontStyle = 'italic';
+                    t.style.color = e.c;
+                    t.dataset.w = e.w;
+                    frag.appendChild(t);
+                }
+            }
+            art.appendChild(frag);
+            return art;
+        }
+
+        function blankFace(cls) {
+            const f = document.createElement('div');
+            f.className = 'face blank ' + cls;
+            return f;
+        }
+
+        function faceFor(pg, cls) {
+            if (!pg) return blankFace(cls);
+            const f = document.createElement('div');
+            f.className = 'face ' + cls;
+            f.appendChild(renderArt(pg));
+            const shade = document.createElement('div');
+            shade.className = 'shade';
+            f.appendChild(shade);
+            return f;
+        }
+
+        function build() {
+            desktop = isDesktop();
+            // remove old leaves
+            leaves.forEach(l => l.remove());
+            leaves = [];
+            const total = pages.length;
+            let count;
+            if (desktop) {
+                count = Math.ceil(total / 2);
+                for (let j = 0; j < count; j++) {
+                    const leaf = document.createElement('div');
+                    leaf.className = 'leaf';
+                    leaf.appendChild(faceFor(pages[2 * j], 'front'));
+                    leaf.appendChild(faceFor(pages[2 * j + 1], 'back'));
+                    leaf.dataset.index = j;
+                    leaves.push(leaf);
+                }
+            } else {
+                count = total;
+                for (let i = 0; i < total; i++) {
+                    const leaf = document.createElement('div');
+                    leaf.className = 'leaf';
+                    leaf.appendChild(faceFor(pages[i], 'front'));
+                    leaf.appendChild(faceFor(pages[i], 'back'));
+                    leaf.dataset.index = i;
+                    leaves.push(leaf);
+                }
+            }
+            leaves.forEach(l => book.appendChild(l));
+            fitText();
+            // keep the visible position as close as possible across layouts
+            turned = Math.min(turned, count);
+            if (!desktop && turned > total - 1) turned = total - 1;
+            paint();
+        }
+
+        // Match each run of text to the width it occupies on the original artboard,
+        // so tracking in the source deck is kept even where the web font differs slightly.
+        function fitText() {
+            const scale = book.getBoundingClientRect().width / W;   // px per artboard point
+            const items = Array.from(book.querySelectorAll('.t[data-w]'));
+            const natural = items.map(t => t.getBoundingClientRect().width);   // read pass
+            items.forEach((t, i) => {
+                const target = parseFloat(t.dataset.w) * scale;
+                const nat = natural[i];
+                if (!(nat > 0)) return;
+                const chars = Math.max(1, t.textContent.length - 1);
+                const gap = (target - nat) / chars;
+                if (gap >= 0) {
+                    // wider in the source (tracking): open the letter spacing, capped
+                    t.style.letterSpacing = Math.min(gap, 0.12 * parseFloat(t.style.fontSize || 10) * scale).toFixed(2) + 'px';
+                } else if (target < nat) {
+                    // narrower in the source: squeeze horizontally so letters never collide
+                    t.style.transformOrigin = 'left center';
+                    t.style.transform = 'scaleX(' + (target / nat).toFixed(3) + ')';
+                }
+            }); // write pass
+        }
+
+        function paint(animateIndex) {
+            const n = leaves.length;
+            leaves.forEach((leaf, j) => {
+                const isTurned = j < turned;
+                leaf.classList.toggle('turned', isTurned);
+                leaf.style.zIndex = isTurned ? String(j + 1) : String(n - j);
+                if (desktop) {
+                    leaf.style.transitionDelay = '0s';
+                }
+            });
+            if (animateIndex !== undefined && leaves[animateIndex]) {
+                const l = leaves[animateIndex];
+                l.classList.add('hold');
+                setTimeout(() => l.classList.remove('hold'), 1050);
+            }
+            // counter and buttons
+            const total = pages.length;
+            let shown;
+            if (desktop) {
+                const left = turned > 0 ? 2 * turned - 1 : null;
+                const right = 2 * turned;
+                const parts = [];
+                if (left !== null && left < total) parts.push(left + 1);
+                if (right < total) parts.push(right + 1);
+                shown = parts.length ? (parts.length === 2 ? `Pages ${parts[0]}–${parts[1]}` : `Page ${parts[0]}`) : 'End';
+                prevBtn.disabled = turned === 0;
+                nextBtn.disabled = turned >= leaves.length;
+                bar.style.width = ((turned) / Math.max(1, leaves.length) * 100) + '%';
+            } else {
+                shown = `Page ${Math.min(turned, total - 1) + 1}`;
+                prevBtn.disabled = turned === 0;
+                nextBtn.disabled = turned >= total - 1;
+                bar.style.width = ((Math.min(turned, total - 1) + 1) / total * 100) + '%';
+            }
+            countEl.textContent = `${shown} of ${total}`;
+            // keep the flipbook in the page's own addressing
+            history.replaceState(null, '', '#' + deck + '/' + (desktop ? Math.min(2 * turned, total - 1) : turned) );
+        }
+
+        function turnForward() {
+            const max = desktop ? leaves.length : pages.length - 1;
+            if (turned >= max) return;
+            const idx = turned;
+            turned++;
+            paint(idx);
+        }
+        function turnBack() {
+            if (turned <= 0) return;
+            turned--;
+            paint(turned);
+        }
+
+        function openDeck(slug, startPage) {
+            if (!DECKS[slug]) return;
+            deck = slug;
+            titleEl.textContent = DECKS[slug].title;
+            picker.hidden = true;
+            reader.classList.add('active');
+            backLink.hidden = false;
+            document.title = DECKS[slug].title + ' | Playbooks | Raise the Standard';
+            book.innerHTML = '';
+            book.appendChild(document.createElement('div')).className = 'book-shadow';
+            countEl.textContent = 'Loading…';
+            const load = cache[slug] || (cache[slug] = fetch('data/' + slug + '.json').then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            }));
+            load.then(data => {
+                if (deck !== slug) return;
+                pages = data.pages;
+                turned = 0;
+                desktop = isDesktop();
+                if (startPage !== undefined && startPage > 0) {
+                    turned = desktop ? Math.floor(startPage / 2) : startPage;
+                }
+                build();
+                window.scrollTo(0, 0);
+            }).catch(err => {
+                if (deck !== slug) return;
+                countEl.textContent = '';
+                book.innerHTML = '<div class="error">This playbook could not be loaded. Please refresh the page.</div>';
+                console.error(err);
+            });
+        }
+
+        function showPicker() {
+            deck = null;
+            reader.classList.remove('active');
+            picker.hidden = false;
+            backLink.hidden = true;
+            document.title = 'Playbooks | Raise the Standard | GTA Men\'s Summit';
+            history.replaceState(null, '', location.pathname);
+        }
+
+        function route() {
+            const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+            if (!h) { showPicker(); return; }
+            const [slug, pg] = h.split('/');
+            if (DECKS[slug]) {
+                if (deck === slug && pages.length) {
+                    // same deck: just move
+                    if (pg !== undefined) { turned = isDesktop() ? Math.floor(+pg / 2) : +pg; paint(); }
+                    return;
+                }
+                openDeck(slug, pg !== undefined ? +pg : 0);
+            } else {
+                showPicker();
+            }
+        }
+
+        document.getElementById('deck-grid').addEventListener('click', e => {
+            const card = e.target.closest('.deck-card');
+            if (!card) return;
+            location.hash = card.dataset.deck;
+        });
+        prevBtn.addEventListener('click', turnBack);
+        nextBtn.addEventListener('click', turnForward);
+
+        // click on the left or right half of the book to turn
+        book.addEventListener('click', e => {
+            if (!pages.length) return;
+            const r = book.getBoundingClientRect();
+            if (desktop) {
+                if (e.clientX < r.left + r.width / 2) turnBack(); else turnForward();
+            } else {
+                if (e.clientX < r.left + r.width * 0.3) turnBack(); else turnForward();
+            }
+        });
+
+        document.addEventListener('keydown', e => {
+            if (!deck) return;
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); turnForward(); }
+            else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turnBack(); }
+            else if (e.key === 'Escape') { location.hash = ''; }
+        });
+
+        let tx = null, ty = null;
+        book.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+        book.addEventListener('touchend', e => {
+            if (tx === null) return;
+            const dx = e.changedTouches[0].clientX - tx;
+            const dy = e.changedTouches[0].clientY - ty;
+            tx = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                if (dx < 0) turnForward(); else turnBack();
+            }
+        }, { passive: true });
+
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (!deck || !pages.length) return;
+                const wasDesktop = desktop;
+                const page = wasDesktop ? 2 * turned : turned;
+                desktop = isDesktop();
+                if (desktop === wasDesktop) return;
+                turned = desktop ? Math.floor(page / 2) : page;
+                build();
+            }, 150);
+        });
+
+        window.addEventListener('hashchange', route);
+        route();
+    })();
+    </script>
+</body>
+</html>
